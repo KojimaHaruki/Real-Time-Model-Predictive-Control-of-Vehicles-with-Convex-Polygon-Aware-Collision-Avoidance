@@ -1,0 +1,8 @@
+% CSVファイルのパスを指定
+file_path = ['Falcusbetahikakakusaiaku.csv'];
+
+% CSVファイルを読み込む
+data = readmatrix(file_path);
+
+boxplot(data)
+ylim([100 5500]);

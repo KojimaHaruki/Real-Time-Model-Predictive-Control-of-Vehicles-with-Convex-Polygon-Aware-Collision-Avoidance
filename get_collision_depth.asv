@@ -1,0 +1,42 @@
+function collision_depth = get_collision_depth(a, b, R)
+    S = zeros(16, 2);
+	collision_depth = 1e300; 
+    S0No = 0; 
+    S1No = 0;
+	for i = 1:3
+        S(i, :) = R(i, :); 
+    end
+	for num_S = 3:16
+		collision_depth = 1e300;
+		for i = 1:num_S
+			A = S(i, :); 
+            if norm(A) < collision_depth
+                collision_depth = norm(A);
+                S0No = i; 
+                S1No = mod(i + 1, num_S); 
+                collision_point = A;
+            end
+			B = S(mod(i + 1, num_S), :); 
+            AB = B - A; 
+            AOdotAB = dot(-A, AB); 
+            BOdotBA = dot(-B, -AB);
+			if AOdotAB > 0 & BOdotBA > 0
+				H = A + (AOdotAB / norm(AB)) * AB;
+				if norm(H) < Distance 
+                    collision_depth = norm(H);
+                    S0No = i; 
+                    S1No = mod(i + 1, num_S);
+                    collision_point = H; 
+                end
+    		end
+        end 
+        NewS = get_support(a, b, collision_point);
+		for i = 1:SNum
+            if NewS == S(i, :)
+                return
+            end
+        end
+		for (int j = SNum; j > S1No; j--) { S[j] = S[j - 1]; } S[S1No] = NewS;
+        end
+    end
+end

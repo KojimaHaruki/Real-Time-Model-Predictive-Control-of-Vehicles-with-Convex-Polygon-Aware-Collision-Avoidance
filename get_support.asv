@@ -1,0 +1,20 @@
+function support = get_support(a, b, d)
+    aNo = 0; bNo = 0; Pdotd = 0.0; MaxPdotd = -1e300; MinPdotd = 1e300;
+	for i = 1:4
+		Pdotd = dot(a(i, :), d); 
+        if Pdotd > MaxPdotd 
+            MaxPdotd = Pdotd; 
+            aNo = i;
+        end
+        Pdotd = dot(b(i, :), d); 
+        if Pdotd < MinPdotd 
+            MinPdotd = Pdotd; 
+            bNo = i;
+        end
+    end
+	for (int i = 0; i < Obj.GetVertexNum(); i++) {
+		
+	} return _Vertex[_VertexNo] - Obj.GetVertex(VertexNo);
+outputArg1 = inputArg1;
+outputArg2 = inputArg2;
+end
